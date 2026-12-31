@@ -17,11 +17,23 @@ Local models first, cloud providers optional. Stakes: pitch material for investo
 - Later, not MVP: multiple calls, SMS/reminders, a second language, a second calendar, multi-tenant, billing.
 - First epic: **E01 Voice engine in the browser** (local French streaming STT/LLM/TTS with barge-in).
 
+## Runtime framework evaluation (final, 2026-12-31)
+`_bmad-output/tech-evaluation-runtime-framework/tech-evaluation-runtime-framework.md`: no framework picked on
+paper (LiveKit Agents 3.10, Pipecat 3.20, build our own 2.50). A 3-day head-to-head spike decides, with gates
+SP-1..6 and a decision rule fixed in advance (tie within 0.15 → lower false-stop rate wins).
+- **RULE-1 (binding):** workflow engine (rule-detected yes, parsers, read-back), booking tool and call-record
+  writer stay framework-free behind a small interface.
+- LiveKit SIP cannot REGISTER: with LiveKit, the PoC's Asterisk stays as the OVH bridge (OQ-1).
+- The PoC's "0.41 s" starts after 0.8 s of trailing silence; from the caller's last word it is about 1.5 s.
+  Measure latency from the caller's last voiced frame.
+
 ## Next step
-Winston (`bmad-agent-architect`): tech evaluation of the runtime framework (LiveKit Agents vs Pipecat, OQ-2),
-backed by an E01 spike (Amelia) that measures latency, interruption stop and false stops against the PRD
-targets, and picks local French models (OQ-3). Then the architecture spine (including OQ-1: can LiveKit SIP
-register to the OVH line, or does the PoC's Asterisk bridge it), a `bmad-review`, then Sofia slices E01.
+1. Amelia (`bmad-agent-dev`): run the 3-day E01 spike in `spikes/e01-runtime/` exactly as the evaluation's
+   "Spike and verification" section says (browser only, synthetic French audio, both frameworks; also OQ-3 models).
+2. Winston: decision record from the spike results closing OQ-2; then the architecture spine (incl. OQ-1),
+   a `bmad-review`, set an initiative via `bmad`, then Sofia slices E01.
+3. In parallel, John (`bmad-agent-pm`): update the PRD's OKR-3 baseline (about 1.5 s); the seam diagram only if
+   Pipecat wins (LiveKit server becomes optional).
 
 ## Reference: the working PoC
 `../voice-SIP/ovh-local-german-voicebot/` answers real calls on the OVH line today (Asterisk + AudioSocket +
