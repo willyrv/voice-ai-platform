@@ -46,4 +46,4 @@ line (stage `off`); `sudo telephony/scripts/rollback.sh` there gives the line ba
   rebinding to 127.0.0.1 is the user's decision). Python via uv.
 - BMad is installed locally in `.claude/skills/` and `_bmad/` (git-ignored; reinstall from `skills-lock.json`
   on another machine via the `bmad` skill). BMad outputs go to `_bmad-output/`.
-- Git: local repository, branch `main`, no remote yet. Commit only when the user asks.
+- Git: branch `main`, remote `git@github.com:willyrv/voice-ai-platform.git`. Commit and push only when the user asks.
